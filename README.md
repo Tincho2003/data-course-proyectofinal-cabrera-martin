@@ -22,7 +22,7 @@ Detalle de las fuentes, el cruce y cómo descargar los datos crudos: [data/READM
 
 | | Open Food Facts | SEPA |
 |---|---|---|
-| Registros | 17.262 productos argentinos | 84.876 productos (resumen de más de 15 millones de precios) |
+| Registros | 17.262 productos argentinos (2.021 tras la limpieza) | 84.876 productos, resumen de más de 15 millones de precios (8.114 tras la limpieza) |
 | Período | Productos cargados entre 2016 y 2026 (exportación del 16/12/2026) | Precios de un día: 11/12/2026 |
 | Variables principales | Etiqueta sin gluten, alérgenos, categoría, Nutri-Score, NOVA, nutrientes por 100 g | Precio de lista, precio por kg/litro, cadenas y sucursales donde se vende |
 

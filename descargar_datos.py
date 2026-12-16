@@ -5,11 +5,12 @@ Fuentes:
   - Open Food Facts (ODbL): exportación oficial completa en CSV (~1,6 GB comprimido).
     Se lee mientras se descarga y se guardan solo los productos de Argentina.
   - Precios Claros - Base SEPA (CC-BY 4.0): un ZIP con los precios de un día (~340 MB).
-    Se resume a un precio por producto (código EAN).
+    Se resume a un precio por producto (código EAN) y cadena.
 
 Salidas (en data/processed/, se suben al repo):
   - off_productos_ar.csv     productos argentinos de Open Food Facts
-  - sepa_precios_por_ean.csv precio mediano de cada producto en los supermercados
+  - sepa_precios_por_comercio.csv precio mediano de cada producto en cada cadena
+  - sepa_productos.csv       descripción, marca y presentación de cada producto
   - sepa_comercios.csv       cadenas de supermercados incluidas en SEPA
 
 Uso:
@@ -176,26 +177,22 @@ def procesar_sepa():
         print(f"  {info.filename.split('/')[-1]}: {len(df):,} precios, {len(med):,} productos")
         del df
 
-    por_comercio = pd.concat(por_comercio, ignore_index=True)
-    descripciones = pd.concat(descripciones, ignore_index=True).drop_duplicates("id_producto")
+    # Precio de cada producto en cada cadena. El resumen final (mediana entre cadenas)
+    # se hace en el notebook, para poder excluir antes los comercios que no son supermercados.
+    por_comercio = pd.concat(por_comercio, ignore_index=True).rename(columns={"id_producto": "ean"})
+    salida = PROCESSED / "sepa_precios_por_comercio.csv"
+    por_comercio.to_csv(salida, index=False, encoding="utf-8")
+    print(f"  Listo: {len(por_comercio):,} precios (producto x cadena) -> {salida}")
 
-    # Precio final de cada producto: mediana entre cadenas (cada cadena pesa lo mismo)
-    resumen = (
-        por_comercio.groupby("id_producto")
-        .agg(precio_lista_mediana=("precio_lista", "median"),
-             precio_referencia_mediana=("precio_referencia", "median"),
-             precio_lista_min=("precio_lista", "min"),
-             precio_lista_max=("precio_lista", "max"),
-             n_comercios=("id_comercio", "nunique"),
-             n_sucursales=("n_sucursales", "sum"))
-        .reset_index()
-        .merge(descripciones, on="id_producto", how="left")
+    # Descripción de cada producto (una fila por producto)
+    descripciones = (
+        pd.concat(descripciones, ignore_index=True)
+        .drop_duplicates("id_producto")
         .rename(columns={"id_producto": "ean"})
     )
-
-    salida = PROCESSED / "sepa_precios_por_ean.csv"
-    resumen.to_csv(salida, index=False, encoding="utf-8")
-    print(f"  Listo: {len(resumen):,} productos -> {salida}")
+    salida = PROCESSED / "sepa_productos.csv"
+    descripciones.to_csv(salida, index=False, encoding="utf-8")
+    print(f"  {len(descripciones):,} productos -> {salida}")
 
     comercios = pd.concat(comercios, ignore_index=True)
     columnas_com = ["id_comercio", "id_bandera", "comercio_razon_social",

@@ -8,13 +8,22 @@ data/
 └── processed/   # extractos livianos que usa el notebook (sí se suben)
 ```
 
-Los archivos de `processed/` son extractos **sin limpiar**: solo se filtró Argentina (Open Food Facts) y se resumió a un precio por producto (SEPA). La limpieza y el cruce se hacen en el notebook.
+**Extractos sin limpiar** (los genera `descargar_datos.py`; solo se filtró Argentina en Open Food Facts y se resumió SEPA a un precio por producto y cadena):
 
 | Archivo | Filas | Contenido |
 |---|---|---|
 | `off_productos_ar.csv` | 17.262 | Productos argentinos de Open Food Facts (27 columnas seleccionadas de más de 200) |
-| `sepa_precios_por_ean.csv` | 84.876 | Precio mediano de cada producto en los supermercados |
+| `sepa_precios_por_comercio.csv` | 143.085 | Precio mediano de cada producto en cada cadena |
+| `sepa_productos.csv` | 84.876 | Descripción, marca y presentación de cada producto de SEPA |
 | `sepa_comercios.csv` | 28 | Cadenas y banderas incluidas en SEPA |
+
+**Datasets limpios** (los genera el notebook, sección 2):
+
+| Archivo | Filas | Contenido |
+|---|---|---|
+| `precios_limpio.csv` | 8.114 | Productos de supermercado de las categorías analizadas, con precio por kg y marca sin TACC |
+| `nutricion_limpio.csv` | 2.021 | Productos de Open Food Facts de las categorías analizadas, con nutrientes clave |
+| `cruce_limpio.csv` | 866 | Productos que están en las dos fuentes (precio + nutrientes) |
 
 ## Fuentes
 
