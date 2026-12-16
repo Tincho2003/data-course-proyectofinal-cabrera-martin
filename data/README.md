@@ -21,9 +21,9 @@ data/
 
 | Archivo | Filas | Contenido |
 |---|---|---|
-| `precios_limpio.csv` | 8.114 | Productos de supermercado de las categorías analizadas, con precio por kg y marca sin TACC |
-| `nutricion_limpio.csv` | 2.021 | Productos de Open Food Facts de las categorías analizadas, con nutrientes clave |
-| `cruce_limpio.csv` | 866 | Productos que están en las dos fuentes (precio + nutrientes) |
+| `precios_limpio.csv` | 8.294 | Productos de supermercado de las categorías analizadas, con precio por kg y marca sin TACC |
+| `nutricion_limpio.csv` | 2.010 | Productos de Open Food Facts de las categorías analizadas, con nutrientes clave |
+| `cruce_limpio.csv` | 895 | Productos que están en las dos fuentes (precio + nutrientes) |
 
 ## Fuentes
 
