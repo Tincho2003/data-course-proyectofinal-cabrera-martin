@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.env
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datos crudos: son muy pesados para GitHub (SEPA pesa ~340 MB por día).
+# Se descargan desde la fuente; ver data/README.md
+data/raw/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
