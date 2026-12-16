@@ -20,7 +20,11 @@ Se combinan dos fuentes públicas, cruzadas por código de barras (EAN):
 
 Detalle de las fuentes, el cruce y cómo descargar los datos crudos: [data/README.md](data/README.md).
 
-_Período, cantidad de registros y variables principales: se completan en el paso de carga de datos._
+| | Open Food Facts | SEPA |
+|---|---|---|
+| Registros | 17.262 productos argentinos | 84.876 productos (resumen de más de 15 millones de precios) |
+| Período | Productos cargados entre 2016 y 2026 (exportación del 16/12/2026) | Precios de un día: 11/12/2026 |
+| Variables principales | Etiqueta sin gluten, alérgenos, categoría, Nutri-Score, NOVA, nutrientes por 100 g | Precio de lista, precio por kg/litro, cadenas y sucursales donde se vende |
 
 ## Estructura del repositorio
 
@@ -28,6 +32,7 @@ _Período, cantidad de registros y variables principales: se completan en el pas
 data-course-proyectofinal-cabrera-martin/
 ├── README.md           # este archivo
 ├── notebook.ipynb      # análisis completo
+├── descargar_datos.py  # descarga las fuentes y arma los extractos de data/processed/
 ├── requirements.txt    # librerías necesarias
 └── data/
     ├── README.md       # fuentes y cómo descargar los datos
