@@ -34,6 +34,7 @@ data-course-proyectofinal-cabrera-martin/
 ├── notebook.ipynb      # análisis completo
 ├── descargar_datos.py  # descarga las fuentes y arma los extractos de data/processed/
 ├── requirements.txt    # librerías necesarias
+├── imagenes/           # gráficos que genera el notebook (para las slides)
 └── data/
     ├── README.md       # fuentes y cómo descargar los datos
     ├── raw/            # datos crudos (no se suben, se descargan de la fuente)
