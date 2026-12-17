@@ -1,6 +1,7 @@
-pandas
-numpy
-matplotlib
-seaborn
-requests
-jupyter
+# Versiones con las que se corrió el proyecto (Python 3.14)
+pandas>=3.0
+numpy>=2.0
+matplotlib>=3.9
+seaborn>=0.13
+requests>=2.31
+jupyter>=1.0
